@@ -1,0 +1,1003 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>English Spur Online Training Academy — Student Feedback</title>
+  <style>
+    :root {
+      --green-dark: #0f5132;
+      --green-main: #198754;
+      --green-soft: #eafaf1;
+      --green-border: #b7e4c7;
+      --amber: #f59e0b;
+      --fb-blue: #1877f2;
+      --fb-soft: #e7f3ff;
+      --bg: linear-gradient(180deg, #eef6f1 0%, #f8fafc 45%, #f3f7ff 100%);
+      --card: #ffffff;
+      --text: #0f172a;
+      --muted: #475569;
+      --radius: 18px;
+      --shadow: 0 12px 30px rgba(15, 23, 42, 0.08);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: "Segoe UI", system-ui, -apple-system, sans-serif;
+    }
+
+    html, body {
+      max-width: 100%;
+      overflow-x: hidden;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.5;
+      text-align: left;
+      -webkit-text-size-adjust: 100%;
+    }
+
+    .topbar {
+      background: linear-gradient(120deg, #0b462a 0%, #157347 55%, #1e6091 100%);
+      color: #fff;
+      padding: 16px 22px;
+      box-shadow: var(--shadow);
+      border-bottom: 3px solid var(--amber);
+    }
+
+    .brand {
+      max-width: 1120px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: flex-start;
+      text-align: left;
+      gap: 14px;
+    }
+
+    .brand img {
+      width: 50px;
+      height: 50px;
+      object-fit: contain;
+      background: #fff;
+      border-radius: 12px;
+      padding: 5px;
+      flex-shrink: 0;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.14);
+    }
+
+    .brand > div {
+      min-width: 0;
+      flex: 1;
+      text-align: left;
+    }
+
+    .brand-title {
+      font-size: 1.15rem;
+      font-weight: 700;
+      letter-spacing: 0.2px;
+      overflow-wrap: anywhere;
+    }
+
+    .brand-sub {
+      font-size: 0.84rem;
+      color: #e2f8ec;
+      margin-top: 2px;
+      overflow-wrap: anywhere;
+    }
+
+    .container {
+      max-width: 1120px;
+      margin: 22px auto;
+      padding: 0 16px;
+      text-align: left;
+    }
+
+    .filter-bar {
+      background: var(--card);
+      border: 1px solid #dbeafe;
+      border-left: 5px solid var(--green-main);
+      border-radius: var(--radius);
+      padding: 15px 16px;
+      box-shadow: var(--shadow);
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: 12px;
+      margin-bottom: 22px;
+      text-align: left;
+    }
+
+    label {
+      display: block;
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: var(--green-dark);
+      margin-bottom: 5px;
+      text-align: left;
+    }
+
+    input, select {
+      width: 100%;
+      min-width: 0;
+      padding: 9px 12px;
+      border: 1.5px solid #cbd5e1;
+      border-radius: 10px;
+      font-size: 0.9rem;
+      background: #f8fafc;
+      color: var(--text);
+      text-align: left;
+      transition: border-color 0.15s ease, box-shadow 0.15s ease;
+    }
+
+    input:focus, select:focus {
+      outline: none;
+      background: #ffffff;
+      border-color: var(--green-main);
+      box-shadow: 0 0 0 3px rgba(25, 135, 84, 0.14);
+    }
+
+    .posts-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(340px, 1fr));
+      gap: 20px;
+      text-align: left;
+    }
+
+    .post-card {
+      min-width: 0;
+      background: linear-gradient(160deg, var(--card-tint, #ffffff) 0%, #ffffff 42%);
+      border: 1.5px solid var(--card-border, #cbd5e1);
+      border-top: 5px solid var(--card-accent, var(--green-main));
+      border-radius: var(--radius);
+      padding: 20px;
+      box-shadow: var(--shadow);
+      display: flex;
+      flex-direction: column;
+      align-items: stretch;
+      text-align: left;
+      gap: 13px;
+      overflow-wrap: anywhere;
+      transition: transform 0.18s ease, box-shadow 0.18s ease;
+    }
+
+    .post-card:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 16px 34px rgba(15, 23, 42, 0.11);
+    }
+
+    .card-top {
+      display: flex;
+      align-items: center;
+      justify-content: flex-start;
+      text-align: left;
+      gap: 12px;
+      min-width: 0;
+    }
+
+    .avatar-circle {
+      width: 50px;
+      height: 50px;
+      border-radius: 50%;
+      object-fit: cover;
+      background: var(--card-accent, #1e3a8a);
+      color: #ffffff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 700;
+      font-size: 0.95rem;
+      flex-shrink: 0;
+      border: 2.5px solid var(--card-accent, var(--green-main));
+      box-shadow: 0 4px 10px rgba(15, 23, 42, 0.12);
+    }
+
+    .header-meta {
+      flex: 1;
+      min-width: 0;
+      text-align: left;
+    }
+
+    .name-row {
+      display: flex;
+      align-items: center;
+      justify-content: flex-start;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+
+    .student-name {
+      font-size: 1.04rem;
+      font-weight: 800;
+      color: #0f172a;
+    }
+
+    .fb-rec-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      background: var(--card-soft, #ecfdf5);
+      color: var(--card-accent, #0f5132);
+      border: 1px solid var(--card-border, #a7f3d0);
+      font-size: 0.72rem;
+      font-weight: 700;
+      padding: 2px 9px;
+      border-radius: 999px;
+      white-space: nowrap;
+    }
+
+    .sub-meta {
+      font-size: 0.81rem;
+      color: var(--muted);
+      margin-top: 3px;
+      display: flex;
+      align-items: center;
+      justify-content: flex-start;
+      gap: 6px;
+      flex-wrap: wrap;
+      text-align: left;
+    }
+
+    .course-label {
+      color: var(--card-accent, #1d4ed8);
+      font-weight: 700;
+    }
+
+    .badge-strip {
+      display: flex;
+      align-items: center;
+      justify-content: flex-start;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+
+    .es-badge {
+      background: var(--card-soft, #ecfdf5);
+      color: var(--card-accent, #0f5132);
+      border: 1px solid var(--card-border, #a7f3d0);
+      font-size: 0.72rem;
+      font-weight: 700;
+      padding: 3px 10px;
+      border-radius: 999px;
+    }
+
+    .code-badge {
+      background: rgba(255, 255, 255, 0.9);
+      color: #1e293b;
+      border: 1px solid var(--card-border, #cbd5e1);
+      font-size: 0.72rem;
+      font-weight: 600;
+      padding: 3px 9px;
+      border-radius: 999px;
+    }
+
+    .rating-divider-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 9px 12px;
+      background: rgba(255, 255, 255, 0.88);
+      border: 1px solid var(--card-border, #e2e8f0);
+      border-radius: 12px;
+      flex-wrap: wrap;
+    }
+
+    .stars-group {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 1.02rem;
+      color: var(--amber);
+      letter-spacing: 1px;
+    }
+
+    .stars-num {
+      font-size: 0.8rem;
+      font-weight: 700;
+      color: var(--muted);
+      letter-spacing: 0;
+    }
+
+    .clarity-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      background: var(--card-soft, #ecfdf5);
+      color: var(--card-accent, #065f46);
+      border: 1px solid var(--card-border, #a7f3d0);
+      font-size: 0.78rem;
+      font-weight: 700;
+      padding: 4px 11px;
+      border-radius: 999px;
+      max-width: 100%;
+    }
+
+    .points-box {
+      background: var(--card-soft, #f8fafc);
+      border: 1px solid var(--card-border, #e2e8f0);
+      border-radius: 12px;
+      padding: 12px 14px;
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      text-align: left;
+      gap: 6px;
+    }
+
+    .points-box-title {
+      font-size: 0.73rem;
+      font-weight: 800;
+      letter-spacing: 0.6px;
+      text-transform: uppercase;
+      color: var(--card-accent, #2563eb);
+      margin-bottom: 2px;
+    }
+
+    .point-line {
+      font-size: 0.84rem;
+      color: #1e293b;
+      line-height: 1.48;
+      text-align: left;
+    }
+
+    .point-key {
+      font-weight: 700;
+      color: #0f172a;
+    }
+
+    .quote-note {
+      background: var(--card-soft, #ffffff);
+      border: 1px solid var(--card-border, #cbd5e1);
+      border-left: 4px solid var(--card-accent, var(--green-main));
+      border-radius: 10px;
+      padding: 11px 13px;
+      font-size: 0.87rem;
+      font-style: italic;
+      color: #0f172a;
+      text-align: left;
+      white-space: pre-line;
+    }
+
+    .mentor-reply {
+      background: var(--card-soft, #f8fafc);
+      border: 1px solid var(--card-border, #cbd5e1);
+      border-left: 4px solid var(--card-accent, var(--green-main));
+      border-radius: 10px;
+      padding: 10px 13px;
+      font-size: 0.83rem;
+      color: #0f172a;
+      text-align: left;
+    }
+
+    .mentor-reply strong {
+      color: var(--card-accent, var(--green-dark));
+    }
+
+    .fb-action-bar {
+      display: flex;
+      align-items: center;
+      justify-content: flex-start;
+      gap: 8px;
+      padding-top: 10px;
+      border-top: 1px solid var(--card-border, #e2e8f0);
+      flex-wrap: wrap;
+    }
+
+    .fb-btn {
+      flex: 1 1 130px;
+      min-height: 38px;
+      background: rgba(255, 255, 255, 0.92);
+      color: var(--card-accent, #1e293b);
+      border: 1.5px solid var(--card-border, #cbd5e1);
+      border-radius: 9px;
+      padding: 8px 11px;
+      font-size: 0.82rem;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      transition: 0.15s ease;
+    }
+
+    .fb-btn:hover {
+      background: var(--card-soft, #f1f5f9);
+      border-color: var(--card-accent, var(--green-main));
+    }
+
+    .fb-btn.liked {
+      background: var(--card-accent, var(--green-main));
+      color: #ffffff;
+      border-color: var(--card-accent, var(--green-main));
+    }
+
+    .empty-state {
+      text-align: left;
+      padding: 28px 20px;
+      color: var(--muted);
+      background: var(--card);
+      border: 1px solid #e2e8f0;
+      border-radius: var(--radius);
+    }
+
+    .share-modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.55);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      z-index: 9999;
+    }
+
+    .share-modal-backdrop.open {
+      display: flex;
+    }
+
+    .share-modal {
+      width: 100%;
+      max-width: 420px;
+      background: #ffffff;
+      border-radius: 18px;
+      padding: 20px;
+      box-shadow: 0 20px 45px rgba(15, 23, 42, 0.25);
+      border: 1.5px solid #e2e8f0;
+    }
+
+    .share-modal-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 12px;
+    }
+
+    .share-modal-title {
+      font-size: 1rem;
+      font-weight: 800;
+      color: #0f172a;
+    }
+
+    .share-close-btn {
+      background: #f1f5f9;
+      border: none;
+      width: 32px;
+      height: 32px;
+      border-radius: 50%;
+      font-size: 1rem;
+      font-weight: 700;
+      cursor: pointer;
+      color: #334155;
+    }
+
+    .share-preview-box {
+      background: #f8fafc;
+      border: 1px solid #cbd5e1;
+      border-radius: 12px;
+      padding: 11px 12px;
+      font-size: 0.8rem;
+      color: #334155;
+      max-height: 120px;
+      overflow-y: auto;
+      white-space: pre-line;
+      margin-bottom: 14px;
+    }
+
+    .share-options-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 10px;
+    }
+
+    .share-channel-btn {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+      padding: 10px 12px;
+      border-radius: 10px;
+      font-size: 0.84rem;
+      font-weight: 700;
+      text-decoration: none;
+      border: 1.5px solid #cbd5e1;
+      background: #ffffff;
+      color: #0f172a;
+      cursor: pointer;
+      transition: 0.15s ease;
+    }
+
+    .share-channel-btn:hover {
+      background: #f1f5f9;
+      transform: translateY(-1px);
+    }
+
+    .share-channel-btn.wa {
+      background: #dcfce7;
+      border-color: #86efac;
+      color: #166534;
+    }
+
+    .share-channel-btn.fb {
+      background: #dbeafe;
+      border-color: #93c5fd;
+      color: #1d4ed8;
+    }
+
+    .share-channel-btn.x {
+      background: #f1f5f9;
+      border-color: #cbd5e1;
+      color: #0f172a;
+    }
+
+    .share-channel-btn.tg {
+      background: #e0f2fe;
+      border-color: #7dd3fc;
+      color: #0369a1;
+    }
+
+    .share-channel-btn.copy-full {
+      grid-column: 1 / -1;
+      background: #0f5132;
+      border-color: #0f5132;
+      color: #ffffff;
+    }
+
+    @media (max-width: 640px) {
+      .topbar {
+        padding: 14px 16px;
+      }
+
+      .brand {
+        justify-content: flex-start;
+        text-align: left;
+      }
+
+      .brand img {
+        width: 42px;
+        height: 42px;
+      }
+
+      .brand-title {
+        font-size: 1rem;
+      }
+
+      .brand-sub {
+        font-size: 0.76rem;
+      }
+
+      .container {
+        margin: 14px auto;
+        padding: 0 12px;
+      }
+
+      .filter-bar {
+        grid-template-columns: 1fr;
+        padding: 12px;
+        gap: 10px;
+        border-radius: 14px;
+        margin-bottom: 14px;
+      }
+
+      .posts-grid {
+        grid-template-columns: 1fr;
+        gap: 14px;
+      }
+
+      .post-card {
+        padding: 16px 14px 14px;
+        border-radius: 14px;
+        gap: 10px;
+      }
+
+      .card-top {
+        gap: 10px;
+      }
+
+      .avatar-circle {
+        width: 44px;
+        height: 44px;
+        font-size: 0.86rem;
+      }
+
+      .student-name {
+        font-size: 0.96rem;
+      }
+
+      .points-box {
+        padding: 10px 12px;
+        gap: 5px;
+      }
+
+      .point-line {
+        font-size: 0.82rem;
+      }
+
+      .quote-note {
+        font-size: 0.84rem;
+        padding: 10px 11px;
+      }
+
+      .fb-action-bar {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 8px;
+      }
+
+      .fb-btn {
+        min-width: 0;
+        width: 100%;
+        padding: 8px 8px;
+        font-size: 0.78rem;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <img src="logo.png" alt="English Spur Logo" onerror="this.style.display='none'" />
+      <div>
+        <div class="brand-title">English Spur Online Training Academy — Student Feedback</div>
+        <div class="brand-sub">Verified Student Class Reflections </div>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <div class="filter-bar">
+      <div>
+        <label for="filterDate">Filter by Date</label>
+        <input type="date" id="filterDate" />
+      </div>
+      <div>
+        <label for="filterCourse">Filter by Course</label>
+        <select id="filterCourse">
+          <option value="">All Courses</option>
+        </select>
+      </div>
+      <div>
+        <label for="filterTopic">Search Topic</label>
+        <input type="text" id="filterTopic" placeholder="Search topic..." />
+      </div>
+    </div>
+
+    <div id="postsContainer" class="posts-grid"></div>
+  </main>
+
+  <div id="shareModalBackdrop" class="share-modal-backdrop" onclick="if (event.target === this) window.closeShareModal()">
+    <div class="share-modal" role="dialog" aria-modal="true" aria-labelledby="shareModalTitle">
+      <div class="share-modal-header">
+        <div id="shareModalTitle" class="share-modal-title">Share Student Feedback</div>
+        <button type="button" class="share-close-btn" onclick="window.closeShareModal()" aria-label="Close">✕</button>
+      </div>
+      <div id="sharePreviewText" class="share-preview-box"></div>
+      <div class="share-options-grid">
+        <a id="shareWhatsAppLink" class="share-channel-btn wa" target="_blank" rel="noopener noreferrer">💬 WhatsApp</a>
+        <a id="shareFacebookLink" class="share-channel-btn fb" target="_blank" rel="noopener noreferrer">📘 Facebook</a>
+        <a id="shareXLink" class="share-channel-btn x" target="_blank" rel="noopener noreferrer">𝕏 X / Twitter</a>
+        <a id="shareTelegramLink" class="share-channel-btn tg" target="_blank" rel="noopener noreferrer">✈️ Telegram</a>
+        <button type="button" id="shareCopyBtn" class="share-channel-btn copy-full" onclick="window.copyModalShareText()">📋 Copy Post Text</button>
+      </div>
+    </div>
+  </div>
+
+  <script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+    import {
+      getFirestore,
+      collection,
+      onSnapshot,
+      doc
+    } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+
+    const firebaseConfig = {
+      apiKey: "AIzaSyAoFvivxrzSisV46hD1VjnYeiFViYElBMg",
+      authDomain: "student-feed-back.firebaseapp.com",
+      projectId: "student-feed-back",
+      storageBucket: "student-feed-back.firebasestorage.app",
+      messagingSenderId: "724216579693",
+      appId: "1:724216579693:web:c21808aee8c0825ea52164"
+    };
+
+    const app = initializeApp(firebaseConfig);
+    const db = getFirestore(app);
+
+    const STUDENT_ACCENTS = [
+      { accent: "#15803d", soft: "#f0fdf4", tint: "#dcfce7", border: "#86efac" },
+      { accent: "#1d4ed8", soft: "#eff6ff", tint: "#dbeafe", border: "#93c5fd" },
+      { accent: "#7c3aed", soft: "#f5f3ff", tint: "#ede9fe", border: "#c4b5fd" },
+      { accent: "#be185d", soft: "#fdf2f8", tint: "#fce7f3", border: "#f9a8d4" },
+      { accent: "#0f766e", soft: "#f0fdfa", tint: "#ccfbf1", border: "#5eead4" },
+      { accent: "#b45309", soft: "#fffbeb", tint: "#fef3c7", border: "#fcd34d" }
+    ];
+
+    const DEFAULT_SINGLE_TEMPLATE = "During today's {course} class on {topic}, I felt supported since {help}. Overall, {system}.\nThanks to Sovan Sir";
+
+    const TEN_REVIEW_TEMPLATES = [
+      "During today's {course} class on {topic}, I felt supported since {help}. I'm glad {system}.\nThanks to Sovan Sir",
+      "In today's {course} session on {topic}, I felt confident because {help}. Truly, {system}.\nThanks to Sovan Sir",
+      "Today's {course} class covering {topic} went smoothly since {help}. Overall, {system}.\nThanks to Sovan Sir",
+      "While learning {topic} in {course} today, I felt encouraged because {help}. I'm happy that {system}.\nThanks to Sovan Sir",
+      "During today's {course} lesson on {topic}, I made good progress since {help}. Indeed, {system}.\nThanks to Sovan Sir",
+      "In today's {course} class on {topic}, I stayed focused because {help}. I really feel that {system}.\nThanks to Sovan Sir",
+      "Today's {course} session on {topic} was enjoyable since {help}. Looking ahead, {system}.\nThanks to Sovan Sir",
+      "During today's {course} class on {topic}, I felt guided because {help}. As a learner, {system}.\nThanks to Sovan Sir",
+      "In today's {course} lesson on {topic}, everything clicked since {help}. Clearly, {system}.\nThanks to Sovan Sir",
+      "Today's {course} class on {topic} left a strong impact since {help}. Happily, {system}.\nThanks to Sovan Sir"
+    ];
+
+    let publishedPosts = [];
+    let singleNoteTemplate = DEFAULT_SINGLE_TEMPLATE;
+    let customReviewTemplates = [...TEN_REVIEW_TEMPLATES];
+    let currentShareText = "";
+    const likedSet = new Set();
+
+    function hashCode(str) {
+      let h = 0;
+      const s = String(str || "");
+      for (let i = 0; i < s.length; i++) {
+        h = ((h << 5) - h) + s.charCodeAt(i);
+        h |= 0;
+      }
+      return Math.abs(h);
+    }
+
+    function normalizeBrandCasing(text) {
+      return String(text || "")
+        .replace(/\benglish spur\b/g, "English Spur")
+        .replace(/\bshovan sir\b/g, "Shovan Sir");
+    }
+
+    function getStudentAccent(code) {
+      return STUDENT_ACCENTS[hashCode(code) % STUDENT_ACCENTS.length];
+    }
+
+    function getInitials(name) {
+      const parts = String(name || "ES").trim().split(/\s+/);
+      return ((parts[0]?.[0] || "") + (parts[1]?.[0] || parts[0]?.[1] || "")).toUpperCase() || "ES";
+    }
+
+    function maskStudentCode(code) {
+      const clean = String(code || "").trim().toUpperCase();
+      if (!clean) return "ES20******00";
+      if (clean.length <= 6) {
+        return clean.slice(0, 2) + "******" + clean.slice(-2);
+      }
+      return `${clean.slice(0, 4)}******${clean.slice(-2)}`;
+    }
+
+    function cleanBatchText(batch) {
+      return String(batch || "")
+        .replace(/\s*[—–-]+\s*/g, " ")
+        .replace(/\s+/g, " ")
+        .trim();
+    }
+
+    function buildOverallReview(p) {
+      if (p.manualReflectionOverride && String(p.studentReflectionNote || "").trim()) {
+        return normalizeBrandCasing(p.studentReflectionNote.trim());
+      }
+
+      const course = p.course || "FEARLESS ENGLISH FOR KIDS";
+      const topic = p.topic || "English Grammar";
+      const helpRaw = (p.level3English || p.level3 || "Sovan Sir helped wonderfully in class").replace(/\.$/, "");
+      const help = normalizeBrandCasing(helpRaw.charAt(0).toLowerCase() + helpRaw.slice(1));
+      const sysRaw = (p.level5English || p.level5 || "As a student, I really like English Spur's system").replace(/\.$/, "");
+      const sys = normalizeBrandCasing(sysRaw.charAt(0).toLowerCase() + sysRaw.slice(1));
+
+      let activeTpl = "";
+      if (singleNoteTemplate && singleNoteTemplate.trim() !== DEFAULT_SINGLE_TEMPLATE) {
+        activeTpl = singleNoteTemplate.trim();
+      } else {
+        const idx = hashCode(`${p.studentCode || ""}_${p.date || ""}_${p.topic || ""}`) % customReviewTemplates.length;
+        activeTpl = customReviewTemplates[idx] || DEFAULT_SINGLE_TEMPLATE;
+      }
+
+      const rendered = activeTpl
+        .replace(/\{course\}/g, course)
+        .replace(/\{topic\}/g, topic)
+        .replace(/\{help\}/g, help)
+        .replace(/\{system\}/g, sys);
+
+      return normalizeBrandCasing(rendered);
+    }
+
+    onSnapshot(doc(db, "english_spur_config", "student_note_template"), (snap) => {
+      if (snap.exists() && snap.data().template) {
+        singleNoteTemplate = snap.data().template;
+        renderPosts();
+      }
+    });
+
+    onSnapshot(doc(db, "english_spur_config", "review_templates_10"), (snap) => {
+      if (snap.exists() && Array.isArray(snap.data().list) && snap.data().list.length === 10) {
+        customReviewTemplates = snap.data().list;
+        renderPosts();
+      }
+    });
+
+    onSnapshot(collection(db, "english_spur_feedbacks"), (snap) => {
+      const all = snap.docs.map((d) => ({ id: d.id, ...d.data() }));
+      publishedPosts = all.filter((item) => item.publishedToDailyPost === true);
+      populateCourseFilter();
+      renderPosts();
+    });
+
+    function populateCourseFilter() {
+      const sel = document.getElementById("filterCourse");
+      const prev = sel.value;
+      const uniqueCourses = [...new Set(publishedPosts.map((p) => p.course).filter(Boolean))];
+      sel.innerHTML = `<option value="">All Courses</option>` +
+        uniqueCourses.map((c) => `<option value="${esc(c)}">${esc(c)}</option>`).join("");
+      if (prev && uniqueCourses.includes(prev)) sel.value = prev;
+    }
+
+    ["filterDate", "filterCourse", "filterTopic"].forEach((id) => {
+      document.getElementById(id).addEventListener("input", renderPosts);
+      document.getElementById(id).addEventListener("change", renderPosts);
+    });
+
+    window.toggleFbLike = (postId) => {
+      if (likedSet.has(postId)) {
+        likedSet.delete(postId);
+      } else {
+        likedSet.add(postId);
+      }
+      renderPosts();
+    };
+
+    function openShareModal(shareText, pageUrl) {
+      currentShareText = shareText;
+      const encodedText = encodeURIComponent(shareText);
+      const encodedUrl = encodeURIComponent(pageUrl);
+
+      document.getElementById("sharePreviewText").textContent = shareText;
+      document.getElementById("shareWhatsAppLink").href = `https://api.whatsapp.com/send?text=${encodedText}`;
+      document.getElementById("shareFacebookLink").href = `https://www.facebook.com/sharer/sharer.php?u=${encodedUrl}&quote=${encodedText}`;
+      document.getElementById("shareXLink").href = `https://twitter.com/intent/tweet?text=${encodedText}`;
+      document.getElementById("shareTelegramLink").href = `https://t.me/share/url?url=${encodedUrl}&text=${encodedText}`;
+      document.getElementById("shareModalBackdrop").classList.add("open");
+    }
+
+    window.closeShareModal = () => {
+      document.getElementById("shareModalBackdrop").classList.remove("open");
+    };
+
+    window.copyModalShareText = () => {
+      if (!currentShareText) return;
+      navigator.clipboard.writeText(currentShareText).then(() => {
+        const btn = document.getElementById("shareCopyBtn");
+        if (btn) {
+          const old = btn.textContent;
+          btn.textContent = "✓ Copied!";
+          setTimeout(() => { btn.textContent = old; }, 1600);
+        }
+      });
+    };
+
+    window.sharePost = async (postId) => {
+      const p = publishedPosts.find((item) => item.id === postId);
+      if (!p) return;
+      const stars = Number(p.stars || 5);
+      const overallReview = buildOverallReview(p);
+      const pageUrl = window.location.href;
+      const text = `${p.studentName || "Student"} recommends English Spur Online Training Academy (${"★".repeat(stars)})\nCourse: ${p.course || ""} | Topic: ${p.topic || ""}\n\n“${overallReview}”\n\nMentor: Shovan Kapri\n#EnglishSpur #StudentReview #LearningJourney`;
+
+      if (navigator.share) {
+        try {
+          await navigator.share({
+            title: `${p.studentName || "Student"} — English Spur Feedback`,
+            text,
+            url: pageUrl
+          });
+          return;
+        } catch (err) {
+          if (err && err.name === "AbortError") return;
+        }
+      }
+
+      openShareModal(text, pageUrl);
+    };
+
+    function renderPosts() {
+      const fDate = document.getElementById("filterDate").value;
+      const fCourse = document.getElementById("filterCourse").value;
+      const fTopic = document.getElementById("filterTopic").value.trim().toLowerCase();
+
+      const filtered = publishedPosts.filter((p) => {
+        if (fDate && p.date !== fDate) return false;
+        if (fCourse && p.course !== fCourse) return false;
+        if (fTopic && !String(p.topic || "").toLowerCase().includes(fTopic)) return false;
+        return true;
+      });
+
+      const container = document.getElementById("postsContainer");
+      if (!filtered.length) {
+        container.innerHTML = `<div class="empty-state">No published daily posts found for the selected filter.</div>`;
+        return;
+      }
+
+      container.innerHTML = filtered.map((p) => {
+        const stars = Number(p.stars || 5);
+        const hasCode = Boolean(String(p.studentCode || "").trim());
+        const batchClean = cleanBatchText(p.batch);
+        const courseBatchText = batchClean ? `${p.course || ""} • ${batchClean}` : (p.course || "");
+        const overallReview = buildOverallReview(p);
+        const pal = getStudentAccent(p.studentCode || p.studentName || p.id);
+        const isLiked = likedSet.has(p.id);
+
+        const avatarHtml = p.photoUrl
+          ? `<img class="avatar-circle" src="${esc(p.photoUrl)}" alt="${esc(p.studentName || "Student")}" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';" /><div class="avatar-circle" style="display:none;">${esc(getInitials(p.studentName))}</div>`
+          : `<div class="avatar-circle">${esc(getInitials(p.studentName))}</div>`;
+
+        return `
+          <article class="post-card" style="--card-accent:${pal.accent}; --card-soft:${pal.soft}; --card-border:${pal.border}; --card-tint:${pal.tint};">
+            <div class="card-top">
+              ${avatarHtml}
+              <div class="header-meta">
+                <div class="name-row">
+                  <span class="student-name">${esc(p.studentName || "Student")}</span>
+                  <span class="fb-rec-pill">👍 Recommends</span>
+                </div>
+                <div class="sub-meta">
+                  <span class="course-label">${esc(courseBatchText)}</span>
+                  <span>•</span>
+                  <span>${esc(p.date || "")}${p.time ? ` • ${esc(p.time)}` : ""}</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="badge-strip">
+              ${hasCode ? `<span class="es-badge">ES Registered Student</span>` : ""}
+              <span class="code-badge">${esc(maskStudentCode(p.studentCode))}</span>
+              ${p.topic ? `<span class="code-badge">Topic: ${esc(p.topic)}</span>` : ""}
+            </div>
+
+            <div class="rating-divider-row">
+              <div class="stars-group">
+                <span>${"★".repeat(stars)}</span>
+                <span class="stars-num">(${stars}/5)</span>
+              </div>
+              <span class="clarity-pill">✦ ${esc(normalizeBrandCasing(p.level2English || p.level2 || "Clear"))}</span>
+            </div>
+
+            <div class="points-box">
+              <div class="points-box-title">Class Highlights</div>
+              <div class="point-line"><span class="point-key">Class Vibe:</span> ${esc(normalizeBrandCasing(p.level1English || p.level1 || "Today's class overall felt extraordinary to me."))}</div>
+              <div class="point-line"><span class="point-key">Topic Clarity:</span> ${esc(normalizeBrandCasing(p.level2English || p.level2 || "I understood today's topic fairly well."))}</div>
+              <div class="point-line"><span class="point-key">Mentor Support:</span> ${esc(normalizeBrandCasing(p.level3English || p.level3 || "Sovan Sir helped me wonderfully in class."))}</div>
+              <div class="point-line"><span class="point-key">Sharing Readiness:</span> ${esc(normalizeBrandCasing(p.level4English || p.level4 || "With a little more practice, I can explain ( what I learned ) to others."))}</div>
+              <div class="point-line"><span class="point-key">System Experience:</span> ${esc(normalizeBrandCasing(p.level5English || p.level5 || "As a student, I really like English Spur's system"))}</div>
+            </div>
+
+            <div class="quote-note">“${esc(overallReview)}”</div>
+
+            ${p.adminNote ? `
+              <div class="mentor-reply">
+                <strong>Mentor Note:</strong> ${esc(p.adminNote)}
+              </div>
+            ` : ""}
+
+            <div class="fb-action-bar">
+              <button type="button" class="fb-btn ${isLiked ? "liked" : ""}" onclick="window.toggleFbLike('${esc(p.id)}')">
+                <span>${isLiked ? "👍 Helpful" : "👍 Like"}</span>
+              </button>
+              <button type="button" class="fb-btn" onclick="window.sharePost('${esc(p.id)}')">
+                <span>📤 Share</span>
+              </button>
+            </div>
+          </article>
+        `;
+      }).join("");
+    }
+
+    function esc(str) {
+      return String(str).replace(/[&<>"']/g, (m) => ({
+        "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"
+      }[m]));
+    }
+  </script>
+</body>
+</html>
