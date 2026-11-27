@@ -183,7 +183,7 @@
 
     .post-card {
       min-width: 0;
-      background: linear-gradient(160deg, var(--card-tint, #ffffff) 0%, #ffffff 42%);
+      background: linear-gradient(165deg, var(--card-tint, #ffffff) 0%, var(--card-soft, #ffffff) 38%, #ffffff 100%);
       border: 1.5px solid var(--card-border, #cbd5e1);
       border-top: 5px solid var(--card-accent, var(--green-main));
       border-radius: var(--radius);
@@ -292,6 +292,16 @@
       background: var(--card-soft, #ecfdf5);
       color: var(--card-accent, #0f5132);
       border: 1px solid var(--card-border, #a7f3d0);
+      font-size: 0.72rem;
+      font-weight: 700;
+      padding: 3px 10px;
+      border-radius: 999px;
+    }
+
+    .ext-badge {
+      background: #fff7ed;
+      color: #9a3412;
+      border: 1px solid #fdba74;
       font-size: 0.72rem;
       font-weight: 700;
       padding: 3px 10px;
@@ -775,7 +785,13 @@
       { accent: "#7c3aed", soft: "#f5f3ff", tint: "#ede9fe", border: "#c4b5fd" },
       { accent: "#be185d", soft: "#fdf2f8", tint: "#fce7f3", border: "#f9a8d4" },
       { accent: "#0f766e", soft: "#f0fdfa", tint: "#ccfbf1", border: "#5eead4" },
-      { accent: "#b45309", soft: "#fffbeb", tint: "#fef3c7", border: "#fcd34d" }
+      { accent: "#b45309", soft: "#fffbeb", tint: "#fef3c7", border: "#fcd34d" },
+      { accent: "#0369a1", soft: "#f0f9ff", tint: "#e0f2fe", border: "#7dd3fc" },
+      { accent: "#4338ca", soft: "#eef2ff", tint: "#e0e7ff", border: "#a5b4fc" },
+      { accent: "#a21caf", soft: "#fdf4ff", tint: "#fae8ff", border: "#f0abfc" },
+      { accent: "#c2410c", soft: "#fff7ed", tint: "#ffedd5", border: "#fdba74" },
+      { accent: "#047857", soft: "#ecfdf5", tint: "#d1fae5", border: "#6ee7b7" },
+      { accent: "#9f1239", soft: "#fff1f2", tint: "#ffe4e6", border: "#fda4af" }
     ];
 
     const DEFAULT_SINGLE_TEMPLATE = "During today's {course} class on {topic}, I felt supported since {help}. Overall, {system}.\nThanks to Sovan Sir";
@@ -794,6 +810,7 @@
     ];
 
     let publishedPosts = [];
+    let registeredStudents = [];
     let singleNoteTemplate = DEFAULT_SINGLE_TEMPLATE;
     let customReviewTemplates = [...TEN_REVIEW_TEMPLATES];
     let currentShareText = "";
@@ -815,8 +832,26 @@
         .replace(/\bshovan sir\b/g, "Shovan Sir");
     }
 
-    function getStudentAccent(code) {
-      return STUDENT_ACCENTS[hashCode(code) % STUDENT_ACCENTS.length];
+    function getStudentAccent(studentKey, indexInList = 0) {
+      const baseIndex = hashCode(String(studentKey || "").trim().toLowerCase()) % STUDENT_ACCENTS.length;
+      const distinctIndex = (baseIndex + indexInList) % STUDENT_ACCENTS.length;
+      return STUDENT_ACCENTS[distinctIndex];
+    }
+
+    function resolveCategory(p) {
+      if (p && (p.studentCategory || p.category)) {
+        return String(p.studentCategory || p.category).trim();
+      }
+      const codeNorm = String(p?.studentCode || "").trim().toUpperCase();
+      if (codeNorm) {
+        const matched = registeredStudents.find(
+          (s) => String(s.code || "").trim().toUpperCase() === codeNorm
+        );
+        if (matched && matched.category) {
+          return String(matched.category).trim();
+        }
+      }
+      return "ES Registered";
     }
 
     function getInitials(name) {
@@ -888,6 +923,11 @@
 
       return normalizeBrandCasing(rendered);
     }
+
+    onSnapshot(collection(db, "english_spur_students"), (snap) => {
+      registeredStudents = snap.docs.map((d) => ({ id: d.id, ...d.data() }));
+      renderPosts();
+    });
 
     onSnapshot(doc(db, "english_spur_config", "student_note_template"), (snap) => {
       if (snap.exists() && snap.data().template) {
@@ -1004,14 +1044,24 @@
         return;
       }
 
+      const uniqueStudentsOrder = [...new Set(
+        filtered.map((item) => String(item.studentCode || item.studentName || item.id).trim().toLowerCase())
+      )];
+
       container.innerHTML = filtered.map((p) => {
         const stars = Number(p.stars || 5);
-        const hasCode = Boolean(String(p.studentCode || "").trim());
+        const categoryVal = resolveCategory(p);
+        const isExternal = categoryVal.toLowerCase().includes("external");
+        const categoryBadgeLabel = isExternal ? "External Student" : "ES Registered";
+        const categoryBadgeClass = isExternal ? "ext-badge" : "es-badge";
+
         const batchClean = cleanBatchText(p.batch);
         const courseBatchText = batchClean ? `${p.course || ""} • ${batchClean}` : (p.course || "");
         const formattedDate = formatDateDDMMYYYY(p.date);
         const overallReview = buildOverallReview(p);
-        const pal = getStudentAccent(p.studentCode || p.studentName || p.id);
+        const studentKey = String(p.studentCode || p.studentName || p.id).trim().toLowerCase();
+        const studentRank = Math.max(0, uniqueStudentsOrder.indexOf(studentKey));
+        const pal = getStudentAccent(studentKey, studentRank);
         const isLiked = likedSet.has(p.id);
 
         const avatarHtml = p.photoUrl
@@ -1035,7 +1085,7 @@
             </div>
 
             <div class="badge-strip">
-              ${hasCode ? `<span class="es-badge">ES Registered Student</span>` : ""}
+              <span class="${categoryBadgeClass}">${esc(categoryBadgeLabel)}</span>
               <span class="code-badge">${esc(maskStudentCode(p.studentCode))}</span>
               ${p.topic ? `<span class="code-badge">Topic: ${esc(p.topic)}</span>` : ""}
             </div>
